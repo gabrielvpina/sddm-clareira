@@ -3,7 +3,9 @@
 [SddmGreeterTheme]
 Name=Clareira
 Type=sddm-theme
-Description=A forest clearing in pixel art, in the style of a 16-bit RPG.
+Description=A retro pixel art theme for SDDM that adapts its colors to your wallpaper.
+Author=gabrielvpina
+Website=https://github.com/gabrielvpina/sddm-clareira
 License=GPL-3.0-only
 Version=1.0.0
 Theme-Id=clareira
