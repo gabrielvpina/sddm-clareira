@@ -1,0 +1,14 @@
+; Based on SilentSDDM (GPL-3.0): https://github.com/uiriansan/SilentSDDM
+
+[SddmGreeterTheme]
+Name=Clareira
+Type=sddm-theme
+Description=A forest clearing in pixel art, in the style of a 16-bit RPG.
+License=GPL-3.0-only
+Version=1.0.0
+Theme-Id=clareira
+Theme-API=2.0
+MainScript=Main.qml
+QtVersion=6
+
+ConfigFile=configs/clareira.conf

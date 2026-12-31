@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Lock the session with the desktop's own locker, then show the SDDM screen.
+# SDDM alone does not protect the session: without an active password locker,
+# Ctrl+Alt+F2 would lead straight back to it.
+set -uo pipefail
+
+password_required() {
+    case "$1" in
+        org.xfce.*)
+            command -v xfconf-query >/dev/null || return 1
+            [ "$(xfconf-query -c xfce4-screensaver -p /lock/enabled 2>/dev/null || true)" != false ] ;;
+        org.gnome.*)
+            command -v gsettings >/dev/null || return 1
+            [ "$(gsettings get org.gnome.desktop.screensaver lock-enabled 2>/dev/null || true)" = true ] ;;
+        org.mate.*)
+            command -v gsettings >/dev/null || return 1
+            [ "$(gsettings get org.mate.screensaver lock-enabled 2>/dev/null || true)" = true ] ;;
+        org.cinnamon.*)
+            command -v gsettings >/dev/null || return 1
+            [ "$(gsettings get org.cinnamon.desktop.screensaver lock-enabled 2>/dev/null || true)" = true ] ;;
+        org.freedesktop.*)
+            case "${XDG_CURRENT_DESKTOP:-}" in
+                *XFCE*)     password_required org.xfce.ScreenSaver ;;
+                *GNOME*)    password_required org.gnome.ScreenSaver ;;
+                *MATE*)     password_required org.mate.ScreenSaver ;;
+                *Cinnamon*) password_required org.cinnamon.ScreenSaver ;;
+                *)          true ;;
+            esac ;;
+        *) return 1 ;;
+    esac
+}
+
+is_locked() {
+    [ "$(loginctl show-session "${XDG_SESSION_ID:-auto}" -p LockedHint --value 2>/dev/null || true)" = yes ] && return 0
+    local name active
+    # Desktop-specific services come before org.freedesktop so a disabled locker cannot pass via the generic alias.
+    for name in org.xfce org.gnome org.cinnamon org.mate org.freedesktop; do
+        active=$(busctl --user --auto-start=no call "$name.ScreenSaver" "/${name/.//}/ScreenSaver" \
+            "$name.ScreenSaver" GetActive 2>/dev/null || true)
+        if [ "$active" = "b true" ]; then
+            password_required "$name.ScreenSaver"
+            return
+        fi
+    done
+    return 1
+}
+
+session=()
+[ -n "${XDG_SESSION_ID:-}" ] && session=("$XDG_SESSION_ID")
+loginctl lock-session "${session[@]}" 2>/dev/null || true
+
+for _ in {1..30}; do is_locked && break; sleep 0.1; done
+if ! is_locked; then
+    msg="No screen locker responded; the session was NOT locked."
+    echo "$msg" >&2
+    command -v notify-send >/dev/null && notify-send -u critical "Clareira" "$msg"
+    exit 1
+fi
+# If the switch fails, the session stays locked by the regular locker.
+busctl --system call org.freedesktop.DisplayManager "${XDG_SEAT_PATH:-/org/freedesktop/DisplayManager/Seat0}" \
+    org.freedesktop.DisplayManager.Seat SwitchToGreeter
