@@ -24,6 +24,7 @@ Six original scenes are included; the theme takes its colors from each one:
 
 `clearing` (default), `sunset-beach`, `night-camp`, `snow-cabin`, `autumn-path` and `rainy-town`.
 They are drawn by `tools/make_wallpapers.py` and are covered by the same license as the theme.
+The drawing tools in `tools/pixel.py` include code ported from [Codixel](https://github.com/mankidev/codixel) (MIT).
 
 ## Changing the wallpaper and colors
 

@@ -5,7 +5,7 @@
 /* background */
 #screen.lightdm-gtk-greeter > image {
     -gtk-icon-transform: scale(0.0001); /* hides the wallpaper drawn by the program */
-    background-color: #183A46;
+    background-color: #23374C;
     background-image: url("background.png");
     background-size: cover;
     background-position: center;
@@ -23,8 +23,8 @@
     font-family: "Glade Pix";
     font-size: 30px;
     font-weight: normal;
-    color: #F4FCE7;
-    text-shadow: 3px 3px #183A46;
+    color: #F3FDE7;
+    text-shadow: 3px 3px #23374C;
 }
 
 /* card, pushed to the right */
@@ -32,7 +32,7 @@
 #login_window #login_box {
     margin-left: 1136px;
     min-width: 480px;
-    background: #E5F0D4;
+    background: #E4F1D4;
     background-clip: padding-box; /* the image draws the border */
     border: 12px solid transparent;
     border-image: url("card.png") 12 stretch;
@@ -48,7 +48,7 @@
     font-family: "Glade Pix";
     font-size: 20px;
     font-weight: normal;
-    color: #183A46;
+    color: #23374C;
     text-shadow: none;
 }
 #login_window #content_frame grid > label { font-size: 27.78px; } /* the program scales it by 1.44 = 40px */
@@ -60,9 +60,9 @@
     font-size: 20px;
     min-height: 32px;
     padding: 0 4px;
-    color: #183A46;
-    caret-color: #183A46;
-    background: #F7FCF1;
+    color: #23374C;
+    caret-color: #23374C;
+    background: #F7FDF1;
     background-clip: padding-box; /* the image draws the border */
     border: 12px solid transparent;
     border-image: url("field.png") 12 stretch;
@@ -70,15 +70,15 @@
     box-shadow: none;
 }
 #login_window entry:focus { border-image-source: url("field-focus.png"); }
-#login_window entry selection { background-color: #287AA5; color: #F4FCE7; }
-#login_window entry image { color: #183A46; }
+#login_window entry selection { background-color: #267F69; color: #F3FDE7; }
+#login_window entry image { color: #23374C; }
 
 /* buttons */
 #login_window button {
     min-height: 24px;
     min-width: 72px;
     padding: 0 8px;
-    background: #E5F0D4;
+    background: #E4F1D4;
     background-clip: padding-box; /* the image draws the border */
     border: 12px solid transparent;
     border-image: url("button.png") 12 stretch;
@@ -86,7 +86,7 @@
     box-shadow: none;
     outline: none;
 }
-#login_window button:hover, #login_window button:focus { border-image-source: url("button-active.png"); background-color: #A7DCFE; }
-#login_window #login_button { border-image-source: url("submit.png"); background-color: #287AA5; }
-#login_window #login_button:hover, #login_window #login_button:focus { border-image-source: url("submit-active.png"); background-color: #06658F; }
-#login_window #login_button label { color: #F4FCE7; }
+#login_window button:hover, #login_window button:focus { border-image-source: url("button-active.png"); background-color: #9CE6CF; }
+#login_window #login_button { border-image-source: url("submit.png"); background-color: #267F69; }
+#login_window #login_button:hover, #login_window #login_button:focus { border-image-source: url("submit-active.png"); background-color: #006A55; }
+#login_window #login_button label { color: #F3FDE7; }
